@@ -19,7 +19,7 @@ win-nightlight-lib.workspace = true
 thiserror.workspace = true
 windows-registry.workspace = true
 windows-result.workspace = true
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Security",
     "Win32_System_Registry",
