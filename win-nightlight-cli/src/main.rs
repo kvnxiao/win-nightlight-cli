@@ -8,7 +8,7 @@ use clap::Subcommand;
 use clap_complete::Generator;
 use clap_complete::Shell;
 use jiff::Timestamp;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::tz::TimeZone;
 use std::io;
 use std::io::Write;
@@ -137,7 +137,7 @@ fn run(command: Command, out: &mut impl Write) -> Result<()> {
             nightlight.update_settings(|settings| settings.set_schedule(schedule.into()))?;
             end_any_preview(&nightlight)?;
             let settings = nightlight.read_settings()?;
-            let now = Zoned::now();
+            let now = ZonedDateTime::now();
             let now = TimeOfDay::new(u8::try_from(now.hour())?, u8::try_from(now.minute())?)?;
             render_schedule(&settings, now, out)?;
         }
@@ -171,7 +171,7 @@ fn render_status(
             .map_or_else(
                 || "unknown".to_owned(),
                 |time| {
-                    time.to_zoned(time_zone.clone())
+                    time.to_zoned_datetime(time_zone.clone())
                         .strftime(TIMESTAMP_FORMAT)
                         .to_string()
                 },
